@@ -1,138 +1,471 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/bootstrap.css">
-  <link rel="stylesheet" href="css/style.css">
-  <title>Welcome to my Dashboard !!!</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iCustoms client onboarding portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{--blue:#2f6bff;--blue-d:#1f4fd6;--blue-l:#eaf0ff;--ink:#101828;--ink2:#344054;--mut:#667085;--line:#e4e7ec;--bg:#f6f8fc;--card:#fff;--ok:#067647;--okbg:#ecfdf3;--warn:#b54708;--warnbg:#fffaeb;--err:#b42318;--neu:#f2f4f7;--r:12px;--sh:0 1px 2px rgba(16,24,40,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+h2{font-size:24px}h3{font-size:16px}
+p{margin:0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:9px;padding:8px 16px;font-weight:500;font-size:13px;box-shadow:var(--sh);transition:background .15s,border-color .15s}
+.btn:hover{background:var(--neu);border-color:#d0d5dd}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.sm{padding:5px 12px;font-size:12px}
+.btn.danger{color:var(--err)}
+.iconb{width:34px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.link{background:none;border:0;color:var(--blue);font-weight:500;font-size:12px;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh)}
+.sm{font-size:12px;color:var(--mut)}
+.sm a{font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pill{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;font-weight:500;display:inline-block}
+.ok{background:var(--okbg);color:var(--ok)}
+.todo{background:var(--neu);color:var(--mut)}
+.soon{background:var(--warnbg);color:var(--warn)}
+.acc{background:var(--blue-l);color:var(--blue)}
+.prog{height:6px;background:var(--neu);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .3s}
+.prog.ok-b i{background:var(--ok)}
+.hint{background:var(--blue-l);color:#1f3f99;border-radius:var(--r);padding:14px 18px;font-size:13px;margin:18px 0}
+.hint.warn{background:var(--warnbg);color:var(--warn)}
+.hint ol,.hint ul{margin:6px 0 0;padding-left:20px}
+.hint li{margin:2px 0}
+.banner{display:flex;gap:12px;align-items:flex-start;background:#fffbe6;border:1px solid #f5d98b;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#5c4400;margin-bottom:20px}
+.banner i{color:#d9a400;font-size:20px;margin-top:1px;flex-shrink:0}
+.banner b{display:block;font-weight:600;color:#3d2e00}
+.next{background:var(--okbg);color:var(--ok);border-radius:var(--r);padding:14px 18px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:500}
+.next .btn{color:var(--ok);border-color:#a6f4c5}
+.next.lockd{background:var(--neu);color:var(--mut)}
+.lbl{font-size:11px;color:var(--mut);margin:32px 0 12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.ph{margin-bottom:22px}
+.ph .sub{color:var(--mut);margin-top:4px;font-size:13px}
+.gh{font-size:13px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.cnt{background:var(--neu);color:var(--mut);border-radius:20px;padding:0 8px;font-size:11px;font-weight:500}
+.cb{width:22px;height:22px;min-width:22px;padding:0;border-radius:7px;border:1.5px solid #b8c1d1;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
+.cb:hover{border-color:var(--ok)}
+.cb.on{background:var(--ok);border-color:var(--ok)}
+.click{cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.click:hover{border-color:#b2c4ff;transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,107,255,.08);text-decoration:none}
+.sel{border:2px solid var(--blue)}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ic.sm2{width:32px;height:32px;font-size:16px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:500;font-size:13px}
+details p{margin-top:6px;color:var(--mut);font-size:13px}
+input.t,select.t,textarea.t{width:100%;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink)}
+input.t:focus,textarea.t:focus,select.t:focus{outline:2px solid var(--blue-l);border-color:var(--blue)}
+textarea.t{min-height:96px;resize:vertical}
+.back{border:0;background:none;color:var(--mut);padding:0;margin-bottom:16px;font-size:13px;display:flex;gap:6px;align-items:center}
+.back:hover{color:var(--ink)}
+.err{color:var(--err);font-size:12px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fcfcfd}
+td{padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;flex-shrink:0}
+.av.sm2{width:28px;height:28px;font-size:11px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:20px;color:var(--blue)}
+.aw{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;min-height:100vh;background:#fff}
+.brandp{background:#173ea8;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.brandp .logo{color:#fff}
+.brandp h1{font-size:32px;line-height:1.25;margin:0 0 14px}
+.brandp .lead{color:#c9d6ff;font-size:15px;max-width:380px}
+.feat{display:flex;gap:12px;align-items:flex-start;margin-top:22px}
+.feat i{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feat div div:first-child{font-weight:500}
+.feat .sm{color:#c9d6ff}
+.formp{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.box{width:100%;max-width:420px}
+.box.wide{max-width:560px}
+.box h2{font-size:26px}
+.f{margin-top:20px;position:relative}
+.f label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:500}
+.f input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;font-size:13px;color:var(--ink);background:#fff}
+.f input:focus{outline:2px solid var(--blue-l);border-color:var(--blue)}
+.f .eye{position:absolute;right:10px;bottom:9px;border:0;background:none;color:var(--mut);font-size:18px;padding:0}
+.rowb{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:12px;color:var(--mut)}
+.rowb label{display:flex;gap:6px;align-items:center}
+.box .btn.primary.full{width:100%;margin-top:22px;padding:12px;font-size:14px}
+.msg{font-size:12px;margin-top:10px;min-height:18px}
+.msg.e{color:var(--err)}.msg.g{color:var(--ok)}
+.alt{text-align:center;font-size:12px;color:var(--mut);margin-top:18px}
+.prodpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:8px}
+.prodpick label,.pp{display:flex;gap:8px;align-items:center;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;background:#fff}
+.pp.in{background:var(--neu);cursor:default}
+.pp.req{background:var(--warnbg);border-color:#fedf89}
+.prodpick input,.pp input{accent-color:var(--blue)}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.hdr{height:48px;background:#fff;box-shadow:0 1px 6px rgba(16,24,40,.1);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:20}
+.hl{display:flex;align-items:center;gap:12px}
+.hdr .logo{font-size:19px}
+.hr{display:flex;align-items:center;gap:12px}
+.hr .nm{text-align:right;line-height:1.25}
+.chip{font-size:12px;background:var(--neu);color:var(--mut);border-radius:8px;padding:5px 10px;display:inline-flex;gap:6px;align-items:center;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn{display:none}
+.body{display:flex;flex:1;min-height:0}
+.side{width:184px;background:#fff;border-right:1px solid var(--line);position:sticky;top:48px;height:calc(100vh - 48px);display:flex;flex-direction:column;padding:16px 10px;flex-shrink:0;transition:width .2s ease,padding .2s ease;overflow:hidden;z-index:6}
+.side nav{display:flex;flex-direction:column;gap:6px}
+.side nav button{position:relative;display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:8px;color:var(--mut);font-size:12.5px;font-weight:500;white-space:nowrap}
+.side nav button i{font-size:19px;flex-shrink:0}
+.side nav button:hover{background:var(--neu);color:var(--ink)}
+.side nav button.on{background:var(--blue-l);color:var(--blue)}
+.side nav button.lk{color:#98a2b3}
+.bdg{margin-left:auto;background:var(--blue);color:#fff;border-radius:20px;font-size:10px;min-width:20px;height:20px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.lockic{margin-left:auto;display:flex;color:#98a2b3}
+.side nav button .lockic i{font-size:15px}
+.collapse{position:absolute;bottom:18px;right:14px;width:24px;height:24px;border-radius:50%;border:1px solid #d0d5dd;background:#fff;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:0;font-size:14px;transition:color .15s,border-color .15s}
+.collapse:hover{color:var(--blue);border-color:var(--blue)}
+.app.collapsed .side{width:68px;padding:16px 8px}
+.app.collapsed .nl{display:none}
+.app.collapsed .side nav button{justify-content:center;padding:11px 0}
+.app.collapsed .bdg{position:absolute;top:2px;right:6px;min-width:16px;height:16px;font-size:9px;padding:0 4px;margin:0}
+.app.collapsed .lockic{position:absolute;top:3px;right:6px;margin:0}
+.app.collapsed .side nav button .lockic i{font-size:12px}
+.app.collapsed .collapse{right:auto;left:50%;transform:translateX(-50%)}
+.scrim{display:none}
+.content{flex:1;min-width:0}
+.main{max-width:1040px;margin:0 auto;padding:28px 28px 64px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 28px;margin-bottom:22px}
+.hero .eyebrow{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.nextup{display:flex;gap:14px;align-items:center;margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.nextup i{font-size:22px;color:var(--blue)}
+.nextup .nt{font-weight:500;font-size:13px}
+.nextup .btn{margin-left:auto}
+.stepc .num{width:28px;height:28px;border-radius:50%;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.stepc.done .num{background:var(--ok);color:#fff}
+.stepc.locked .num{background:var(--neu);color:var(--mut)}
+.stepc.locked h3{color:var(--mut)}
+.stepc .top2{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stepc h3{font-size:15px;margin-bottom:4px}
+.list{padding:4px 20px}
+.task{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task .tb{flex:1}
+.tt{font-weight:500;font-size:14px}
+.tl{margin-top:8px}
+.tli{display:flex;gap:16px;align-items:flex-start;position:relative;padding-bottom:14px}
+.tli:not(:last-child)::before{content:'';position:absolute;left:15px;top:34px;bottom:-2px;width:2px;background:var(--line)}
+.tli.done:not(:last-child)::before{background:var(--ok)}
+.sdot{width:32px;height:32px;min-width:32px;border-radius:50%;border:2px solid #b8c1d1;background:#fff;color:var(--mut);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0;position:relative;z-index:1}
+.sdot:hover{border-color:var(--ok)}
+.sdot.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tlc{flex:1;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:14px 18px}
+.mod .top2{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.phead{display:flex;gap:12px;align-items:center;margin:28px 0 10px}
+.phead .grow{flex:1}
+.lockv{text-align:center;padding:44px 24px;max-width:560px;margin:24px auto}
+.lockv .big{width:64px;height:64px;border-radius:50%;background:var(--neu);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 16px}
+.lockv ul{text-align:left;margin:16px auto;padding:12px 18px 12px 36px;background:var(--bg);border-radius:10px;font-size:13px;display:inline-block;min-width:280px;max-width:100%}
+.lockv li{margin:3px 0}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;z-index:60;box-shadow:0 8px 24px rgba(16,24,40,.25)}
+.empty{text-align:center;padding:36px 20px;color:var(--mut)}
+.empty i{font-size:32px;color:#b8c1d1}
+@media(max-width:900px){
+.aw{grid-template-columns:1fr}.brandp{display:none}
+.mbtn{display:flex}
+.collapse{display:none}
+.chip{display:none}
+.hdr{padding:0 12px}
+.side{position:fixed;left:0;top:48px;height:calc(100vh - 48px);width:240px;transform:translateX(-100%);transition:transform .22s ease;z-index:40;box-shadow:0 12px 32px rgba(16,24,40,.2)}
+.app.mopen .side{transform:none}
+.app.mopen .scrim{display:block;position:fixed;top:48px;left:0;right:0;bottom:0;background:rgba(16,24,40,.45);z-index:30}
+.main{padding:20px 16px 48px}
+.g3{grid-template-columns:1fr}
+.hero{flex-direction:column;align-items:flex-start}
+.hr .nm{display:none}
+}
+</style>
 </head>
 <body>
+<div id="root"></div>
+<script>
+var REQUIRE_AUTH=false;
+var K={u:'icp_users',c:'icp_companies',s:'icp_session',n:'icp_nav'};
+var mem={};
+var store={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+function getSess(){try{return JSON.parse(sessionStorage.getItem(K.s)||localStorage.getItem(K.s)||'null')}catch(e){return mem.s||null}}
+function setSess(email,rem){clearSess();try{(rem?localStorage:sessionStorage).setItem(K.s,JSON.stringify({email:email}))}catch(e){mem.s={email:email}}}
+function clearSess(){mem.s=null;try{sessionStorage.removeItem(K.s);localStorage.removeItem(K.s)}catch(e){}}
+function users(){return store.get(K.u)||{}}
+function cos(){return store.get(K.c)||{}}
+function ckey(n){return String(n).trim().toLowerCase().replace(/\s+/g,' ')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(s){return document.querySelector(s)}
+function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+function isMob(){return window.innerWidth<=900}
+function navClosed(){return store.get(K.n)==='closed'}
+function hashPw(email,pw){var s='icp:'+email+':'+pw;
+if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return Promise.resolve('x'+h)}
 
+var PRODUCTS=[
+{id:'icds',n:'iCDS',d:'UK import and export customs filings.',ic:'ti-file-text',au:'hmrc'},
+{id:'idp',n:'iDP',d:'Transform documents into customs-ready data.',ic:'ti-file-scan'},
+{id:'iros',n:'iROS',d:'Ireland import and export customs filings.',ic:'ti-file-text',au:'ros'},
+{id:'itss',n:'iTSS',d:'Trader Support Service declarations for Northern Ireland.',ic:'ti-file-text',au:'itss'},
+{id:'ics2',n:'iCS2',d:'Import Control System filings for goods entering the EU.',ic:'ti-file-import'},
+{id:'iss',n:'iS&S GB',d:'Safety and Security declarations for goods entering GB.',ic:'ti-shield-check',au:'hmrc'},
+{id:'incts',n:'iNCTS UK',d:'Manage UK transit movements.',ic:'ti-route'},
+{id:'iclass',n:'iClassification',d:'Classify with precision, trade with confidence.',ic:'ti-qrcode'},
+{id:'iinv',n:'iInvoice',d:'Usage-based invoicing for your customers.',ic:'ti-receipt'},
+{id:'imail',n:'iMail',d:'All customs communications in one place.',ic:'ti-mail'},
+{id:'iemcs',n:'iEMCS UK',d:'Excise movements within UK.',ic:'ti-truck'},
+{id:'igvms',n:'iGVMS',d:'Goods Movement Records for lorries crossing UK borders.',ic:'ti-truck-delivery'},
+{id:'izap',n:'iZap',d:'Rapid CDS filings portal.',ic:'ti-bolt'},
+{id:'iwh',n:'iWarehouse',d:'Manage bonded warehouse stock movements.',ic:'ti-building-warehouse'},
+{id:'ieudr',n:'iEUDR',d:'EU Deforestation Regulation statements and due diligence.',ic:'ti-leaf'}];
+var AUTHS={hmrc:{n:'HMRC authentication',f:'For CDS and iS&S (Safety and Security GB)'},ros:{n:'ROS authentication',f:'For iROS (Irish Revenue Online Service)'},itss1:{n:'iTSS V1 authentication',f:'For iTSS, if your business uses the original TSS portal (V1)'},itss2:{n:'iTSS V2 authentication',f:'For iTSS, if your business uses the TSS V2 portal'}};
 
-  <div class="container-fluid">
+var B='https://customscloud.freshdesk.com/support/solutions/';
+var LINKS={
+icds:{slides:B+'articles/202000121045-icds-training-product-walkthrough',faqs:B+'folders/202000266863'},
+idp:{slides:B+'articles/202000121074-idp-training-product-walkthrough',videos:B+'folders/202000267308',faqs:B+'folders/202000266872'},
+iros:{slides:B+'articles/202000121359-iros-training-product-walkthrough',videos:B+'articles/202000126487-iros-training-video',faqs:B+'folders/202000266879'},
+itss:{slides:B+'articles/202000121691-itss-training-product-walkthrough',videos:B+'articles/202000126015-itss-training-video',faqs:B+'folders/202000267004'},
+ics2:{slides:B+'articles/202000121690-ics2-training-product-walkthrough',videos:B+'articles/202000126183-ics2-training-video',faqs:B+'folders/202000266873'},
+iss:{slides:B+'articles/202000121360-is-s-training-product-walkthrough',videos:B+'articles/202000126341-is-s-training-video',faqs:B+'folders/202000266875'},
+incts:{slides:B+'articles/202000121361-incts-uk-eutraining-product-walkthrough',videos:B+'articles/202000126738-incts-training-video'},
+iemcs:{slides:B+'articles/202000126727-iemcs-training-product-walkthrough',videos:B+'articles/202000126773-iemcs-training-video'},
+iclass:{slides:B+'articles/202000125955-iclassification-training-product-walkthrough',videos:B+'articles/202000126182-iclassification-training-video',faqs:B+'folders/202000266996'},
+igvms:{slides:B+'articles/202000126728-igvms-training-product-walkthrough',videos:B+'articles/202000126774-igvms-training-video'},
+izap:{slides:B+'articles/202000126505-izap-training-product-walkthrough',videos:B+'articles/202000126775-izap-training-video'},
+iinv:{slides:B+'articles/202000125628-iinvoice-training-product-walkthrough',videos:B+'articles/202000125957-iinvoice-training-video'},
+iwh:{slides:B+'articles/202000125910-iwarehouse-training-product-walkthrough',videos:B+'articles/202000126486-iwarehouse-training-video'},
+ieudr:{slides:B+'articles/202000126726-ieudr-training-product-walkthrough'}
+};
+var AUTH_LINKS={
+hmrc:B+'articles/202000121133-how-to-do-hmrc-authentication',
+ros:B+'articles/202000121681-how-to-authenticate-with-iros',
+itss1:B+'articles/202000121772-how-to-authenticate-in-itss-v1',
+itss2:B+'articles/202000121773-how-to-authenticate-in-itss-v2'};
+var HS='https://meetings-eu1.hubspot.com/omar-allybokus/';
+var MEET_URLS={'Training session':HS+'training-session','Support call':HS+'support-call'};
+var KIND_IC={slides:'ti-presentation',videos:'ti-player-play',faqs:'ti-help-circle'};
+function lk(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'}
 
- <nav class="navbar navbar-expand-md navbar-light bg-red">
-  <a class="navbar-brand" href="#">
-    <img src="images/w.jpeg" height="50px" class="me-2 logo-rounded">Usman Rajput
-  </a>
+var ONB=[['Sign in to your sandbox','Check your inbox for the iCustoms email, create your password and sign in. Username = your email. '+lk(B+'articles/202000121023-how-to-login-in-icustoms','How to log in')],
+['Read your welcome guide','A 5-minute read on how iCustoms and your onboarding work. '+lk(B+'articles/202000121044-welcome-to-icustoms-your-onboarding-journey','Open the guide')],
+['Book your training session','Pick a time for a live session with our product team. '+lk(MEET_URLS['Training session'],'Book a session with Omar')],
+['Add your colleagues (optional)','Only if others in your team will use iCustoms. Tick it off if not needed. '+lk(B+'articles/202000121027-how-to-add-users-in-your-account','How to add users')+'. To give them access to this portal, use the Team page.']];
+var LIVE=[['Intro and discovery','Introductions, product demo, understanding your needs'],['Discovery deep-dive','Filing patterns, systems, authorisations, badges'],['Configuration walkthrough','Contacts, DAN, PVA, CSP badges, templates'],['Product training sessions 1 to N','Per-module walkthroughs, paced to your team'],['Sandbox practice and go-live prep','End-to-end test filings, UAT, launch readiness'],['Post go-live sessions','Weekly or bi-weekly, then monthly as your team gets comfortable']];
+var NAV=[['home','Home','ti-home'],['onb','Onboarding','ti-rocket'],['train','Training','ti-school'],['live','Go live','ti-flag'],['team','Team','ti-users'],['help','Help and support','ti-message-circle']];
+function prod(id){return PRODUCTS.filter(function(p){return p.id===id})[0]}
 
-  <!-- Removed data-bs-* attributes -->
-  <button class="navbar-toggler" type="button" id="toggleBtn" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
+var S={view:'login',page:'home',mod:null,sub:null,auth:null,err:''};
+var user=null,co=null;
+function saveCo(){var c=cos();c[ckey(co.name)]=co;store.set(K.c,c)}
+function loadSession(){var s=getSess();if(!s)return false;var u=users()[s.email];if(!u)return false;var c=cos()[u.company];if(!c)return false;user=u;co=c;return true}
+function newCo(name,plan,email,uname){return {name:name,plan:plan,req:[],onb:[false,false,false,false],auth:{},mods:{},notes:{},live:[false,false,false,false,false,false],wish:[],members:[{email:email,name:uname,role:'Admin',status:'Active'}],meet:[{t:'Training session',st:'Not booked'},{t:'Support call',st:'Not booked'}]}}
+function mods(){var out=[];co.plan.forEach(function(id){var p=prod(id);if(!p)return;var L=LINKS[id]||{};
+[['slides','Training slides','The core deck for '+p.n+'. '+p.d],['videos','Training videos','Short walkthrough videos for '+p.n+'.'],['faqs','FAQs','Quick answers to common '+p.n+' questions.']].forEach(function(t){var mid=id+':'+t[0],url=L[t[0]];
+out.push({id:mid,k:t[0],p:p,n:t[1],d:url?t[2]:p.n+' '+t[1].toLowerCase()+' are being prepared.',url:url,s:co.mods[mid]==='done'?'done':(url?'todo':'soon')})})});return out}
+function authNeeded(){var k={};co.plan.forEach(function(id){var p=prod(id);if(!p||!p.au)return;if(p.au==='itss'){k.itss1=1;k.itss2=1}else k[p.au]=1});return Object.keys(k)}
+function stats(){var m=mods().filter(function(x){return x.s!=='soon'});return {o:[co.onb.filter(Boolean).length,co.onb.length],t:[m.filter(function(x){return x.s==='done'}).length,m.length],g:[co.live.filter(Boolean).length,co.live.length]}}
+function onbComplete(){return !!co&&co.onb.every(Boolean)&&(!REQUIRE_AUTH||authNeeded().every(function(k){return co.auth[k]}))}
+function trainComplete(){if(!co)return false;var s=stats().t;return s[0]===s[1]}
+function blocker(pg){if(pg==='train')return onbComplete()?null:'onb';if(pg==='live')return !onbComplete()?'onb':(!trainComplete()?'train':null);return null}
+function pc(a){return a[1]?Math.round(a[0]/a[1]*100):0}
+function bar(p){return '<div class="prog'+(p>=100?' ok-b':'')+'"><i style="width:'+p+'%"></i></div>'}
+function cb(d,a,v){return '<button class="cb '+(d?'on':'')+'" data-a="'+a+'" data-v="'+v+'" aria-pressed="'+d+'" aria-label="Mark done">'+(d?'<i class="ti ti-check"></i>':'')+'</button>'}
+function nx(t,l,pg){return '<div class="next"><span><i class="ti ti-circle-check" style="margin-right:6px"></i>'+t+'</span><button class="btn" data-a="go" data-v="'+pg+'">'+l+' <i class="ti ti-arrow-right"></i></button></div>'}
+function lockNote(t){return '<div class="next lockd"><span><i class="ti ti-lock" style="margin-right:6px"></i>'+t+'</span></div>'}
+function hint(t,items){return '<div class="hint"><b style="font-weight:600">'+t+'</b><ol>'+items.map(function(i){return '<li>'+i+'</li>'}).join('')+'</ol></div>'}
+function pill(s){return '<span class="pill '+(s==='done'?'ok':s==='soon'?'soon':'todo')+'">'+(s==='done'?'Done':s==='soon'?'Coming soon':'Not completed yet')+'</span>'}
+function ini(n){return esc(String(n).trim().split(/\s+/).map(function(x){return x[0]}).slice(0,2).join('').toUpperCase())}
+function ph(t,s){return '<div class="ph"><h2>'+t+'</h2><p class="sub">'+s+'</p></div>'}
+function logo(w){return '<div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="flex-shrink:0"><circle cx="15" cy="15" r="15" fill="'+(w?'#fff':'#2f6bff')+'"/><path d="M11 9l9 6-9 6z" fill="'+(w?'#173ea8':'#fff')+'"/></svg><span>icustoms</span></div>'}
+function ring(p){return '<svg viewBox="0 0 120 120" width="136" height="136" role="img" aria-label="'+p+' percent complete"><circle cx="60" cy="60" r="50" fill="none" stroke="#eef1f6" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="#2f6bff" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(314.16*p/100).toFixed(1)+' 314.16" transform="rotate(-90 60 60)"/><text x="60" y="62" text-anchor="middle" font-size="26" font-weight="600" fill="#101828" font-family="Poppins,sans-serif">'+p+'%</text><text x="60" y="80" text-anchor="middle" font-size="10" fill="#667085" font-family="Poppins,sans-serif">complete</text></svg>'}
+function fld(id,l,t,ac,pw){return '<div class="f"><label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+t+'" autocomplete="'+ac+'">'+(pw?'<button class="eye" type="button" data-a="eye" aria-label="Show or hide password"><i class="ti ti-eye-off"></i></button>':'')+'</div>'}
+function nextUp(){var i=co.onb.indexOf(false);if(i>-1)return {t:'Setup '+(i+1)+' - '+ONB[i][0],pg:'onb'};
+if(REQUIRE_AUTH){var k=authNeeded().filter(function(x){return !co.auth[x]})[0];if(k)return {t:AUTHS[k].n,pg:'onb'}}
+var m=mods().filter(function(x){return x.s==='todo'})[0];if(m)return {t:'Training: '+m.p.n+' '+m.n.toLowerCase(),pg:'train'};
+var g=co.live.indexOf(false);if(g>-1)return {t:'Go live '+(g+1)+' - '+LIVE[g][0],pg:'live'};
+return {t:'All steps complete. You are live.',pg:'help'}}
 
-  <!-- Keep same ID for JS -->
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-      <li class="nav-item">
-        <a class="nav-link active text-dark" aria-current="page" href="index.html">HOME</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-dark" href="#">ABOUT</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-dark" aria-current="page" href="#">LOGIN</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle text-dark" href="#" id="navbarDropdown" role="button">
-          DROPDOWN
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-          <li><a class="dropdown-item" href="#">One</a></li>
-          <li><a class="dropdown-item" href="#">Two</a></li>
-        </ul>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link text-dark" href="#">CONTACT</a>
-      </li>
-    </ul>
-  </div>
-</nav>
+function lockedView(pg){var b=blocker(pg),title=pg==='train'?'Training':'Go live',left=[],intro,btn;
+if(b==='onb'){co.onb.forEach(function(d,i){if(!d)left.push('Setup '+(i+1)+' - '+ONB[i][0])});
+if(REQUIRE_AUTH)authNeeded().forEach(function(k){if(!co.auth[k])left.push(AUTHS[k].n)});
+intro='Finish onboarding first to unlock this step. Still to do:';btn='<button class="btn primary" data-a="go" data-v="onb">Go to onboarding <i class="ti ti-arrow-right"></i></button>'}
+else{mods().forEach(function(m){if(m.s==='todo')left.push(m.p.n+' - '+m.n)});
+intro='Complete all training modules first to unlock Go live. Still to do:';btn='<button class="btn primary" data-a="go" data-v="train">Go to training <i class="ti ti-arrow-right"></i></button>'}
+return '<div class="card lockv"><div class="big"><i class="ti ti-lock"></i></div><h2 style="font-size:20px">'+title+' is locked</h2><p class="sm" style="margin-top:6px">'+intro+'</p><ul>'+left.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div>'+btn+'</div></div>'}
 
+function authView(){var side='<div class="brandp"><div>'+logo(1)+'</div><div><h1>Your onboarding, all in one place</h1><p class="lead">Training, set-up and go-live support for every iCustoms product you use.</p>'+
+[['ti-school','Training for every product','Slides, videos and FAQs, ready when you are.'],['ti-chart-line','Track progress together','Your whole team sees the same checklist.'],['ti-headset','Your account manager, close by','Book a call or raise a ticket in one click.']].map(function(f){return '<div class="feat"><i class="ti '+f[0]+'" aria-hidden="true"></i><div><div>'+f[1]+'</div><div class="sm">'+f[2]+'</div></div></div>'}).join('')+'</div><div class="sm" style="color:#9fb4f5">iCustoms client onboarding portal</div></div>';
+if(S.view==='signup'){return '<div class="aw">'+side+'<div class="formp"><div class="box wide"><h2>Create your account</h2><p class="sm" style="margin-top:4px">Set up your client onboarding workspace.</p>'+
+fld('su-n','Full name','text','name')+fld('su-e','Work email','email','email')+fld('su-co','Company name','text','organization')+
+'<div id="su-join" style="display:none" class="hint">This company already has a workspace. You can join if your admin has invited this email from the Team page.</div>'+
+'<div id="su-prod" style="margin-top:20px"><label class="sm" style="font-weight:500">Products in your plan (you can request more later)</label><div class="prodpick">'+PRODUCTS.map(function(p){return '<label><input type="checkbox" data-pid="'+p.id+'"> '+esc(p.n)+'</label>'}).join('')+'</div></div>'+
+fld('su-p','Password (at least 8 characters)','password','new-password',1)+fld('su-p2','Confirm password','password','new-password',1)+
+'<div class="msg e" id="msg"></div><button class="btn primary full" data-a="signup">Create account</button><div class="alt">Already have an account? <button class="link" data-a="view" data-v="login">Sign in</button></div></div></div></div>'}
+if(S.view==='reset'){return '<div class="aw">'+side+'<div class="formp"><div class="box"><h2>Reset your password</h2><p class="sm" style="margin-top:4px">Enter your email and we will send reset instructions.</p>'+fld('rs-e','Email','email','email')+'<div class="msg" id="msg"></div><button class="btn primary full" data-a="reset">Send instructions</button><div class="alt"><button class="link" data-a="view" data-v="login">Back to sign in</button></div></div></div></div>'}
+return '<div class="aw">'+side+'<div class="formp"><div class="box"><h2>Welcome back</h2><p class="sm" style="margin-top:4px">Sign in to your workspace.</p>'+fld('li-e','Email','email','email')+fld('li-p','Password','password','current-password',1)+
+'<div class="rowb"><label><input type="checkbox" id="li-r"> Remember me</label><button class="link" data-a="view" data-v="reset">Forgot password?</button></div><div class="msg e" id="msg"></div><button class="btn primary full" data-a="login">Sign in</button><div class="alt">New to iCustoms? <button class="link" data-a="view" data-v="signup">Create an account</button></div></div></div></div>'}
 
+function home(){var s=stats(),all=pc([s.o[0]+s.t[0]+s.g[0],s.o[1]+s.t[1]+s.g[1]]),req=co.req||[],nu=nextUp();
+var steps=[['1','Get set up','Read the welcome guide, book training and complete your authentications.',s.o,'onb','Open onboarding'],['2','Learn your products','Work through the training modules for the products in your plan.',s.t,'train','Open training'],['3','Go live','Work through your go-live sessions and start filing live declarations.',s.g,'live','Open go live']];
+var pt=co.plan.length?'<div class="lbl">Your products</div><div class="grid">'+co.plan.map(function(id){var p=prod(id);if(!p)return '';var m=mods().filter(function(x){return x.p.id===id&&x.s!=='soon'}),d=m.filter(function(x){return x.s==='done'}).length;
+return '<div class="card click" data-a="go" data-v="train"><div class="ic" style="margin-bottom:12px"><i class="ti '+p.ic+'" aria-hidden="true"></i></div><div style="font-weight:600">'+esc(p.n)+'</div><div class="sm" style="min-height:38px;margin-bottom:10px">'+esc(p.d)+'</div>'+bar(pc([d,m.length]))+'<div class="sm" style="margin-top:6px">'+d+' of '+m.length+' modules done</div></div>'}).join('')+'</div>':'<div class="hint">No products are in your plan yet. Request one on the Team page and your account manager will contact you.</div>';
+var rq=req.length?'<div class="banner"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>Products requested: '+req.map(function(r){var p=prod(r.id);return p?esc(p.n):''}).join(', ')+'</b>Your account manager will contact you to confirm. <a href="#" data-a="go" data-v="team">View on the Team page</a></div></div>':'';
+return rq+'<div class="card hero"><div style="flex:1"><div class="eyebrow">'+esc(co.name)+'</div><h2>Welcome, '+esc(user.name.split(' ')[0])+'</h2><p class="sub" style="color:var(--mut);margin-top:4px;font-size:13px">Three steps take you from first sign-in to go-live.</p><div class="nextup"><i class="ti ti-target-arrow" aria-hidden="true"></i><div><div class="sm">Next up</div><div class="nt">'+nu.t+'</div></div><button class="btn primary sm" data-a="go" data-v="'+nu.pg+'">Continue</button></div></div><div>'+ring(all)+'</div></div>'+
+'<div class="g3">'+steps.map(function(x){var lockd=!!blocker(x[4]),p=pc(x[3]),st=lockd?'todo':p>=100?'ok':p>0?'acc':'todo',lab=lockd?'Locked':p>=100?'Complete':p>0?'In progress':'Not started';
+return '<div class="card stepc'+(p>=100&&!lockd?' done':'')+(lockd?' locked':'')+'"><div class="top2"><div class="num">'+(lockd?'<i class="ti ti-lock"></i>':p>=100?'<i class="ti ti-check"></i>':x[0])+'</div><span class="pill '+st+'">'+lab+'</span></div><h3>'+x[1]+'</h3><p class="sm" style="min-height:54px;margin-bottom:10px">'+x[2]+'</p>'+bar(p)+'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><span class="sm">'+x[3][0]+' of '+x[3][1]+' done</span><button class="btn sm" data-a="go" data-v="'+x[4]+'">'+(lockd?'<i class="ti ti-lock"></i> Locked':x[5])+'</button></div></div>'}).join('')+'</div>'+pt+
+'<div class="lbl">What to expect</div><div class="card" style="padding:6px 20px">'+[['The next few weeks','Finish your set-up tasks, then attend your discovery and configuration sessions with the iCustoms team.'],['Sessions and training','Each product has slides, videos and FAQs. Look at each module before its live session.'],['After go-live','We keep meeting weekly or bi-weekly, then monthly as your team gets comfortable.'],['Words you will see','DAN, PVA, CSP badges, UAT and sandbox are all explained in your sessions.']].map(function(x){return '<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join('')+'</div>'+
+'<div class="hint">Stuck? Search the Help Centre, raise a ticket or email support@icustoms.ai. <a href="#" data-a="go" data-v="help">Help and support</a></div>'}
 
+function onb(){function task(i){return '<div class="task">'+cb(co.onb[i],'onb',i)+'<div class="tb"><div class="tt">Setup '+(i+1)+' - '+ONB[i][0]+'</div><div class="sm">'+ONB[i][1]+'</div></div>'+pill(co.onb[i]?'done':'todo')+'</div>'}
+var idx=ONB.map(function(x,i){return i}),nd=idx.filter(function(i){return !co.onb[i]}),dn=idx.filter(function(i){return co.onb[i]});
+var need=authNeeded(),sel=S.auth&&AUTHS[S.auth]?S.auth:null;
+return ph('Onboarding','Finish these short tasks before your first training session.')+hint('How to do each task',['Open the first card under Not completed yet.','Click the link on the card and do what it says.','Tick Done on the card. It moves to Done.','Repeat until every card is done, then go to Step 2.'])+
+'<div class="gh">Your setup checklist</div>'+
+'<div class="gh" style="margin-top:12px;font-weight:500;color:var(--mut)">Not completed yet <span class="cnt">'+nd.length+'</span></div>'+(nd.length?'<div class="card list">'+nd.map(task).join('')+'</div>':'<div class="card empty"><i class="ti ti-circle-check"></i><div>Everything is done.</div></div>')+
+'<div class="gh" style="font-weight:500;color:var(--mut)">Done <span class="cnt">'+dn.length+'</span></div>'+(dn.length?'<div class="card list">'+dn.map(task).join('')+'</div>':'<div class="sm">Nothing done yet.</div>')+
+'<div class="lbl">Authentication</div><h3>Connect iCustoms to the services you file with.</h3><p class="sm" style="margin-top:4px">A one-time step for each service in your plan, about 5 minutes each. Open the card for your product below and follow the steps in order. If anything does not work, just get in touch and we will sort it out with you.</p>'+
+'<div class="hint"><b style="font-weight:600">Which cards do I need?</b><ul><li>CDS or iS&amp;S (Safety &amp; Security GB) &rarr; HMRC authentication</li><li>iTSS &rarr; iTSS V1 or iTSS V2, depending on which TSS portal your business uses</li><li>iROS &rarr; ROS authentication</li><li>IDP, ICS2, iInvoice, iClassification &rarr; nothing to do here</li></ul></div>'+
+'<div class="gh">Authentication guides</div>'+
+(need.length?'<div class="grid">'+need.map(function(k){var a=AUTHS[k];return '<div class="card click '+(sel===k?'sel':'')+'" data-a="auth" data-v="'+k+'"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><span style="font-weight:500;font-size:13px">'+a.n+'</span>'+(co.auth[k]?'<span class="pill ok">Connected</span>':'')+'</div><div class="sm" style="margin-top:4px">'+a.f+'</div></div>'}).join('')+'</div>':'<div class="hint" style="margin-top:0">Nothing to do here. The products in your plan need no authentication.</div>')+
+(sel?'<div class="card" style="margin-top:14px"><div style="font-weight:600;margin-bottom:8px">'+AUTHS[sel].n+'</div><ol class="sm" style="margin:0 0 14px;padding-left:20px;line-height:1.9"><li><a href="'+AUTH_LINKS[sel]+'" target="_blank" rel="noopener">Open the step-by-step guide</a> and follow it.</li><li>Sign in with your credentials and approve access.</li><li>Come back here and mark it as connected.</li></ol><button class="btn" data-a="authdone" data-v="'+sel+'">'+(co.auth[sel]?'Mark as not connected':'Mark as connected')+'</button></div>':'')+
+'<p class="sm" style="margin-top:14px">Stuck on a step? Email support@icustoms.ai or '+lk(MEET_URLS['Support call'],'book a quick call')+' and we will walk through it with you.</p>'+
+(onbComplete()?nx('All done? Your next step: Step 2 - Learn your products','Go to training','train'):lockNote('Finish all setup tasks'+(REQUIRE_AUTH?' and authentications':'')+' to unlock Step 2 - Learn your products'))}
 
+function train(){var all=mods();
+if(S.mod){var m=all.filter(function(x){return x.id===S.mod})[0];if(m&&m.url){return '<button class="back" data-a="tback"><i class="ti ti-arrow-left"></i> Back to training</button><div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="ic"><i class="ti '+KIND_IC[m.k]+'"></i></div><div style="flex:1"><h3>'+esc(m.p.n)+' - '+m.n+'</h3><div class="sm">'+esc(m.d)+'</div></div>'+pill(m.s)+'</div>'+
+hint('How to complete this module',['Open the resource and go through it.','Come back and tick done.','Keep your notes below. They are saved on this page.'])+
+'<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px"><a href="'+esc(m.url)+'" target="_blank" rel="noopener"><button class="btn primary">Open resource <i class="ti ti-external-link"></i></button></a><label style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:500">'+cb(m.s==='done','mdone',m.id)+' Mark as done</label></div>'+
+'<div style="font-weight:600;margin-bottom:8px">My notes</div><textarea class="t" data-notes="'+esc(m.id)+'" placeholder="Questions for your next session, shortcuts, reminders">'+esc(co.notes[m.id]||'')+'</textarea><p class="sm" style="margin-top:8px">Your team and iCustoms can see this page, so never write passwords or EORI numbers here.</p></div>'}}
+var out=ph('Training','Open a card, follow its link, tick done. Only the products in your plan are shown.');
+if(!co.plan.length)return out+'<div class="card empty"><i class="ti ti-school"></i><div>No products in your plan yet. Request one on the Team page.</div></div>';
+co.plan.forEach(function(id){var p=prod(id);if(!p)return;var l=all.filter(function(x){return x.p.id===id}),a=l.filter(function(x){return x.s!=='soon'}),d=a.filter(function(x){return x.s==='done'}).length;
+out+='<div class="phead"><div class="ic sm2"><i class="ti '+p.ic+'"></i></div><div class="grow"><div style="font-weight:600">'+esc(p.n)+'</div></div><span class="sm">'+d+' of '+a.length+' complete</span></div>'+bar(pc([d,a.length]))+'<div class="grid" style="margin-top:14px">'+l.map(function(x){return '<div class="card mod '+(x.s==='soon'?'':'click')+'" '+(x.s==='soon'?'':'data-a="mod" data-v="'+esc(x.id)+'"')+'><div class="top2"><div class="ic sm2"><i class="ti '+KIND_IC[x.k]+'"></i></div>'+pill(x.s)+'</div><div style="font-weight:500;font-size:13px;margin-bottom:4px">'+x.n+'</div><div class="sm">'+esc(x.d)+'</div></div>'}).join('')+'</div>'});
+return out+(trainComplete()?nx('All done? Step 3 - Go live','Go to go live','live'):lockNote('Complete all training modules to unlock Step 3 - Go live'))}
 
-  <div class="container-fluid mt-2 hero">
-    <div class="row">
-      <div class="col-12 hero-text">
-        <h5 class="m-0">Welcome To <span>Usman Dashboard Page !!!</span></h5>
-        <span class="m-0">Our mission is to accelerate creativity, innovation, and a desire to challenge the strenuous task at every step of head-start.</span>
-      </div>
-    </div>
-  </div>
-  
-  
-  <div class="container-fluid mt-4">
-    <div class="row">
-      <div class="col-12 d-flex justify-content-center align-items-center p-3">
-        <h5 class="m-0">Welcome<span class="m-1 text-success"> Sir Ahtasham !!!</span></h5>
-      </div>
-      <div class="col-md-6 d-flex justify-content-center align-items-center px-3 py-4">
-        <img src="images/a.jpg" alt="Sir Ahtasham" class="img-fluid content-image">
-      </div>
-      <div class="col-md-6 d-flex justify-content-center align-items-center px-4 py-4">
-      <span class="content-paragraph" style="text-align: justify;">
-      The remarkable journey that began in <b>DHA Phase-I</b> in <b>2025</b> as <b>DevSinc</b> has grown into a symbol of excellence, driven by the unwavering dedication and visionary leadership of <b>Sir Usman Saif</b>, the CEO of DevSinc. Through his relentless efforts, the organization has earned an outstanding reputation not only across Central Punjab but also throughout Southern Punjab. Under his guidance, our students have consistently achieved exceptional results, securing top positions in the Matric and Intermediate examinations across the Lahore, Sahiwal, and Gujranwala boards. DevSinc remains deeply committed to nurturing the youth of our nation — fostering creativity, compassion, and the courage to turn vision into action.
-      </span>
-      </div>
-    </div>
-  </div>
+function live(){var s=stats().g,all=s[0]===s[1];
+return ph('Go live','Six steps take you from your first session to live declarations. Progress is shared across your company: when anyone ticks a step done, everyone sees it.')+hint('How to complete each step',['Open the first card under Not completed yet to see what it covers.','Attend the session with your iCustoms team. Dates are agreed with your onboarding contact.','Tick done on the card. Repeat until every step is done.'])+
+'<div style="display:flex;align-items:center;gap:14px;margin-bottom:20px"><div style="flex:1">'+bar(pc(s))+'</div><span class="sm" style="font-weight:500">'+s[0]+' of '+s[1]+' steps</span></div><div class="tl">'+LIVE.map(function(x,i){var d=co.live[i];return '<div class="tli'+(d?' done':'')+'"><button class="sdot'+(d?' on':'')+'" data-a="live" data-v="'+i+'" aria-pressed="'+d+'" aria-label="Mark step '+(i+1)+' done">'+(d?'<i class="ti ti-check"></i>':(i+1))+'</button><div class="card tlc"><div><div class="tt">'+x[0]+'</div><div class="sm">'+x[1]+'</div></div>'+pill(d?'done':'todo')+'</div></div>'}).join('')+'</div>'+
+(all?'<div class="next"><span><i class="ti ti-confetti" style="margin-right:6px"></i>You are live. Need anything after go-live?</span><button class="btn" data-a="go" data-v="help">Help and support <i class="ti ti-arrow-right"></i></button></div>':nx('All done? You are live','Help and support','help'))}
 
-  <div class="container-fluid mt-4">
-    <div class="row mt-4">
-      <div class="col-12 d-flex justify-content-center align-items-center p-3">
-        <h5 class="m-0">Some <span class="m-1 text-danger">Brilliant Friends !!!</span></h5>
-      </div>
-      <div class="col-sm-6 col-md-3 px-2 mb-4">
-        <div class="card">
-          <img src="images/team-1.jpg" class="card-img-top" alt="David John">
-          <div class="card-body">
-            <h6 class="card-title text-primary">David John</h6>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-md-3 px-2 mb-4">
-        <div class="card">
-          <img src="images/team-2.jpg" class="card-img-top" alt="Sarah Ali">
-          <div class="card-body">
-            <h6 class="card-title text-primary">Sarah Ali</h6>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-md-3 px-2 mb-4">
-        <div class="card">
-          <img src="images/team-3.jpg" class="card-img-top" alt="Daniel Mark">
-          <div class="card-body">
-            <h6 class="card-title text-primary">Daniel Mark</h6>
-          </div>
-        </div>
-      </div>
-      <div class="col-sm-6 col-md-3 px-2 mb-4">
-        <div class="card">
-          <img src="images/team-4.jpg" class="card-img-top" alt="Alisha">
-          <div class="card-body">
-            <h6 class="card-title text-primary">Alisha</h6>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+function team(){var adm=user.role==='Admin',req=co.req||[];
+return ph('Team','Everyone in '+esc(co.name)+' sees the same progress.')+'<div class="card" style="padding:0;overflow:auto"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>'+co.members.map(function(m,i){return '<tr><td><div style="display:flex;gap:10px;align-items:center"><div class="av sm2">'+ini(m.name||m.email)+'</div>'+esc(m.name||'-')+'</div></td><td>'+esc(m.email)+'</td><td>'+m.role+'</td><td><span class="pill '+(m.status==='Active'?'ok':'soon')+'">'+m.status+'</span></td><td style="text-align:right">'+(adm&&m.email!==user.email?'<button class="btn sm danger" data-a="rmmem" data-v="'+i+'">Remove</button>':'')+'</td></tr>'}).join('')+'</table></div>'+
+(adm?'<div class="lbl">Add a colleague</div><div class="card"><p class="sm" style="margin-bottom:12px">They will join your company when they sign up with this email and your company name.</p><div class="grid"><div><label class="sm" for="tn" style="font-weight:500">Colleague full name</label><input class="t" id="tn" placeholder="e.g. Usman Zaib" style="margin-top:4px"></div><div><label class="sm" for="te" style="font-weight:500">Colleague work email</label><input class="t" id="te" type="email" placeholder="name@company.com" style="margin-top:4px"></div></div><div class="err" id="terr"></div><button class="btn primary" style="margin-top:14px" data-a="invite">Add colleague</button></div>':'<p class="sm" style="margin-top:14px">Only admins can add colleagues.</p>')+
+'<div class="lbl">Products in your plan</div><div class="card"><p class="sm" style="margin-bottom:12px">Want another product? '+(adm?'Just tick it below.':'Ask your admin to tick it below.')+' We will let your account manager know and they will contact you to confirm.</p><div class="prodpick">'+PRODUCTS.map(function(p){var inp=co.plan.indexOf(p.id)>-1,rq=req.some(function(r){return r.id===p.id});
+return '<label class="pp '+(inp?'in':rq?'req':'')+'"><input type="checkbox" '+(inp||rq?'checked ':'')+(inp||!adm?'disabled ':'')+'data-a="plan" data-v="'+p.id+'"><span style="flex:1">'+esc(p.n)+'</span>'+(inp?'<span class="pill ok">In plan</span>':rq?'<span class="pill soon">Requested</span>':'')+'</label>'}).join('')+'</div>'+
+(req.length?'<div class="hint warn" style="margin-bottom:0"><b style="font-weight:600">'+req.length+' product'+(req.length>1?'s':'')+' requested.</b> Your account manager will contact you soon.'+(adm?' Untick a product to cancel its request.':'')+'</div>':'')+
+'<p class="sm" style="margin-top:12px">To remove a product from your plan, contact your account manager.</p></div>'}
 
-  <div class="container-fluid mt-4">
-    <div class="row">
-      <div class="col-12 d-flex justify-content-center align-items-center">
-        <h5 class="m-0">&copy; Copyright Usman Rajput All Rights Reserved</h5>
-      </div>
-      <div class="col-12 d-flex justify-content-center align-items-center">
-        <h5 class="m-0">Design By <span class="text-primary">BootstrapMade</span></h5>
-      </div>
-    </div>
-  </div>
+function help(){
+if(S.sub){var h='<button class="back" data-a="sback"><i class="ti ti-arrow-left"></i> Back to help and support</button>';
+if(S.sub==='wish'){return h+ph('Wishlist','Tell us what you want iCustoms to do next. Every request is read by the product team and gets an answer.')+'<div class="card"><textarea class="t" id="wtxt" placeholder="Describe what you need and why"></textarea><div class="grid" style="margin-top:12px"><select class="t" id="wcat"><option>Feature request</option><option>Improvement</option><option>Integration</option><option>Other</option></select><select class="t" id="wpri"><option>Nice to have</option><option>Important</option><option>Critical for us</option></select></div><div class="err" id="werr"></div><button class="btn primary" style="margin-top:14px" data-a="wsub">Submit request</button></div>'+
+(co.wish.length?'<div class="lbl">Your requests</div>'+co.wish.map(function(w){return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(w.t)+'</span><span class="pill todo">Received</span></div><div class="sm" style="margin-top:4px">'+esc(w.c)+' - '+esc(w.p)+' - by '+esc(w.by)+'</div></div>'}).join(''):'')}
+if(S.sub==='contacts'){return h+ph('Key contacts','Who to reach out to at iCustoms.')+'<div class="grid">'+[['Omar','Onboarding contact',lk(MEET_URLS['Support call'],'Book a call with Omar')],['Support team','Questions and issues','support@icustoms.ai'],['Product team','Wishlist and feedback','Use the wishlist']].map(function(c){return '<div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="av">'+ini(c[0])+'</div><div><div style="font-weight:600">'+c[0]+'</div><div class="sm">'+c[1]+'</div></div></div><div style="font-size:13px;margin-top:12px;color:var(--blue)">'+c[2]+'</div></div>'}).join('')+'</div>'}
+if(S.sub==='meet'){['Training session','Support call'].forEach(function(t){if(!co.meet.some(function(x){return x.t===t}))co.meet.push({t:t,st:'Not booked'})});
+return h+ph('Meetings','Book a session with Omar, then mark it as booked to keep track.')+co.meet.map(function(m,i){var u=m.u||MEET_URLS[m.t]||MEET_URLS['Support call'],bk=m.st==='Booked'||m.st==='Request sent';
+return '<div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="display:flex;gap:12px;align-items:center"><div class="ic"><i class="ti ti-calendar-event"></i></div><div><div style="font-weight:500">'+esc(m.t)+'</div><div class="sm">'+(m.st==='Completed'?'Completed':bk?'Booked':'Not booked')+'</div></div></div><div style="display:flex;gap:8px;align-items:center"><a href="'+u+'" target="_blank" rel="noopener"><button class="btn sm primary">Book with Omar <i class="ti ti-external-link"></i></button></a>'+(m.st==='Completed'?'<span class="pill ok">Completed</span>':'<button class="btn sm" data-a="book" data-v="'+i+'">'+(bk?'Mark as not booked':'Mark as booked')+'</button>')+'</div></div></div>'}).join('')}
+return h+ph('FAQs','Answers to common questions about the portal.')+'<div class="card" style="padding:6px 20px">'+[['Who can see my progress?','Everyone in your company. When one person ticks a card done, the whole team sees it.'],['Can I undo a done tick?','Yes. Tick the box again and the card moves back to Not completed yet.'],['Why is a step locked?','Steps open one after another. Finish all onboarding tasks to unlock Training, and complete all training modules to unlock Go live.'],['Why is a module marked Coming soon?','The material is still being prepared. The link appears as soon as it is ready.'],['How do I add a colleague?','Open the Team page and add their name and email. They then sign up with that email and your company name.'],['How do I get another product?','Open the Team page and tick the product under Products in your plan. Your account manager will contact you to confirm.']].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')+'</div>'}
+return ph('Help and support','Pick the route that fits.')+'<div class="g3">'+[['ti-book','How do I...?','Search the Help Centre',B],['ti-alert-circle','Something is wrong or blocking you','Raise a ticket','https://customscloud.freshdesk.com/support/tickets/new'],['ti-phone','Easier to talk it through','Book a call with Omar',MEET_URLS['Support call']]].map(function(r){return '<a href="'+r[3]+'" target="_blank" rel="noopener" class="card click" style="display:block;color:inherit"><div class="ic" style="margin-bottom:12px"><i class="ti '+r[0]+'" aria-hidden="true"></i></div><div style="font-size:13px;margin-bottom:4px;font-weight:500">'+r[1]+'</div><div style="font-size:13px;color:var(--blue)">'+r[2]+' <i class="ti ti-arrow-right"></i></div></a>'}).join('')+'</div><p class="sm" style="margin-top:12px">Or email support@icustoms.ai.</p>'+
+'<div class="lbl">Quick fixes</div><div class="card" style="padding:6px 20px">'+[['A declaration was rejected and I do not know why','Open the declaration and check the validation messages at the top. Fix the flagged fields and resubmit, or raise a ticket with the declaration reference.'],['A field I expected to auto-populate is empty','Check that the matching contact, badge or template is configured. Your configuration session covers this.'],['My badge is not in the Badge ID dropdown','Confirm the badge was added during configuration. If it was, raise a ticket and we will check it.'],['IDP extracted a value incorrectly','Correct the value in the review screen and flag it. Flagged corrections help improve extraction for your documents.']].map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join('')+'</div>'+
+'<div class="lbl">More</div><div class="grid">'+[['wish','ti-bulb','Wishlist','Share feature requests and suggestions.'],['contacts','ti-users','Key contacts','Who to reach out to at iCustoms.'],['meet','ti-calendar','Meetings','Book a session with Omar and track it.'],['faq','ti-help','FAQs','Answers about the portal and iCustoms.']].map(function(m){return '<div class="card click" data-a="sub" data-v="'+m[0]+'"><div style="display:flex;gap:12px;align-items:center"><div class="ic sm2"><i class="ti '+m[1]+'" aria-hidden="true"></i></div><div><div style="font-weight:600">'+m[2]+'</div><div class="sm">'+m[3]+'</div></div></div></div>'}).join('')+'</div>'}
 
-  </div>
+function render(){var r=$('#root');
+if(!user){r.innerHTML=authView();return}
+var pk=S.page,pg=blocker(pk)?lockedView(pk):{home:home,onb:onb,train:train,live:live,team:team,help:help}[pk](),s=stats(),rem={onb:s.o[1]-s.o[0],train:s.t[1]-s.t[0],live:s.g[1]-s.g[0]};
+var col=!isMob()&&navClosed();
+r.innerHTML='<div class="app'+(col?' collapsed':'')+'" id="app"><header class="hdr"><div class="hl"><button class="btn iconb mbtn" data-a="nav" id="navbtn" aria-label="Toggle navigation" aria-controls="side" aria-expanded="false" title="Open or close the menu"><i class="ti ti-menu-2"></i></button>'+logo()+'</div><div class="hr"><span class="chip" title="'+esc(co.name)+'"><i class="ti ti-building" aria-hidden="true"></i>'+esc(co.name)+'</span><a href="'+MEET_URLS['Support call']+'" target="_blank" rel="noopener"><button class="btn primary sm"><i class="ti ti-phone"></i> Book a call</button></a><div class="nm"><div style="font-size:12.5px;font-weight:500">'+esc(user.name)+'</div><div class="sm">'+user.role+'</div></div><div class="av">'+ini(user.name)+'</div><button class="btn sm iconb" data-a="logout" aria-label="Sign out" title="Sign out" style="width:32px;height:32px"><i class="ti ti-logout"></i></button></div></header>'+
+'<div class="body"><aside class="side" id="side" aria-label="Main navigation"><nav>'+NAV.map(function(n){var bl=blocker(n[0]),b=bl?'<span class="lockic" aria-hidden="true"><i class="ti ti-lock"></i></span>':(rem[n[0]]>0?'<span class="bdg">'+rem[n[0]]+'</span>':'');return '<button class="'+(S.page===n[0]?'on':'')+(bl?' lk':'')+'" data-a="go" data-v="'+n[0]+'" title="'+n[1]+(bl?' (locked)':'')+'" aria-label="'+n[1]+(bl?' (locked)':'')+'"><i class="ti '+n[2]+'" aria-hidden="true"></i><span class="nl">'+n[1]+'</span>'+b+'</button>'}).join('')+'</nav>'+
+'<button class="collapse" data-a="nav" id="colbtn" aria-controls="side" aria-expanded="'+(!col)+'" aria-label="'+(col?'Open sidebar':'Close sidebar')+'" title="'+(col?'Open sidebar':'Close sidebar')+'"><i class="ti '+(col?'ti-chevron-right':'ti-chevron-left')+'"></i></button></aside><div class="scrim" data-a="navclose"></div><main class="content"><div class="main">'+pg+'</div></main></div></div>'}
 
-  <script src="script.js"></script>
+function syncNav(){var app=$('#app'),nb=$('#navbtn'),cbn=$('#colbtn');if(!app)return;
+if(isMob()){app.classList.remove('collapsed')}else{app.classList.remove('mopen');app.classList.toggle('collapsed',navClosed())}
+var c=!isMob()&&navClosed();
+if(nb)nb.setAttribute('aria-expanded',app.classList.contains('mopen'));
+if(cbn){cbn.firstChild.className='ti '+(c?'ti-chevron-right':'ti-chevron-left');cbn.setAttribute('aria-expanded',!c);cbn.setAttribute('aria-label',c?'Open sidebar':'Close sidebar');cbn.title=c?'Open sidebar':'Close sidebar'}}
+window.addEventListener('resize',syncNav);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var app=$('#app');if(app&&app.classList.contains('mopen')){app.classList.remove('mopen');syncNav()}}});
+
+function setMsg(t,ok){var m=$('#msg');if(m){m.textContent=t;m.className='msg '+(ok?'g':'e')}}
+var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function doLogin(){var e=$('#li-e').value.trim().toLowerCase(),p=$('#li-p').value;
+if(!EMAIL.test(e)||!p){setMsg('Enter your email and password');return}
+hashPw(e,p).then(function(h){var u=users()[e];if(!u||u.hash!==h){setMsg('Email or password is incorrect');return}
+var c=cos()[u.company];if(!c){setMsg('Your company workspace was not found');return}
+setSess(e,$('#li-r').checked);user=u;co=c;S.page='home';S.mod=null;S.sub=null;render()})}
+function doSignup(){var n=$('#su-n').value.trim(),e=$('#su-e').value.trim().toLowerCase(),cn=$('#su-co').value.trim(),p=$('#su-p').value,p2=$('#su-p2').value;
+if(!n||!cn){setMsg('Enter your name and company name');return}
+if(!EMAIL.test(e)){setMsg('Enter a valid work email');return}
+if(p.length<8){setMsg('Use at least 8 characters for your password');return}
+if(p!==p2){setMsg('The passwords do not match');return}
+var U=users(),C=cos(),k=ckey(cn);
+if(U[e]){setMsg('An account with this email already exists. Sign in instead.');return}
+var c=C[k],plan=[];
+if(c){var mi=-1;c.members.forEach(function(m,i){if(m.email===e&&m.status==='Invited')mi=i});
+if(mi<0){setMsg('This company already has a workspace. Ask your admin to add '+e+' from the Team page.');return}
+c.members[mi].status='Active';c.members[mi].name=n;U[e]={email:e,name:n,hash:null,company:k,role:c.members[mi].role}}
+else{document.querySelectorAll('#su-prod input:checked').forEach(function(i){plan.push(i.dataset.pid)});
+if(!plan.length){setMsg('Select at least one product');return}
+c=newCo(cn,plan,e,n);U[e]={email:e,name:n,hash:null,company:k,role:'Admin'}}
+hashPw(e,p).then(function(h){U[e].hash=h;C[k]=c;store.set(K.u,U);store.set(K.c,C);setSess(e,true);user=U[e];co=c;S.page='home';render()})}
+function doReset(){var e=$('#rs-e').value.trim();if(!EMAIL.test(e)){setMsg('Enter a valid email');return}setMsg('If an account exists for that email, you will receive reset instructions shortly.',true)}
+
+var root=$('#root');
+root.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+if(b.tagName==='A')ev.preventDefault();
+if(a==='nav'){var app=$('#app');if(isMob()){app.classList.toggle('mopen')}else{store.set(K.n,navClosed()?'open':'closed');app.classList.toggle('collapsed',navClosed())}syncNav();return}
+if(a==='navclose'){var ap=$('#app');ap.classList.remove('mopen');syncNav();return}
+if(a==='eye'){var inp=b.previousElementSibling;inp.type=inp.type==='password'?'text':'password';b.firstChild.className='ti '+(inp.type==='password'?'ti-eye-off':'ti-eye');return}
+if(a==='plan'){return}
+if(a==='login'){doLogin();return}
+if(a==='signup'){doSignup();return}
+if(a==='reset'){doReset();return}
+if(a==='view'){S.view=v;user=null;render();return}
+if(a==='logout'){clearSess();user=null;co=null;S.view='login';render();return}
+var wasO=onbComplete(),wasT=trainComplete();
+if(a==='go'){S.page=v;S.mod=null;S.sub=null;window.scrollTo(0,0)}
+else if(a==='onb'){co.onb[+v]=!co.onb[+v];saveCo()}
+else if(a==='live'){co.live[+v]=!co.live[+v];saveCo()}
+else if(a==='auth'){S.auth=S.auth===v?null:v}
+else if(a==='authdone'){co.auth[v]=!co.auth[v];saveCo()}
+else if(a==='mod'){S.mod=v;window.scrollTo(0,0)}
+else if(a==='tback'){S.mod=null}
+else if(a==='mdone'){co.mods[v]=co.mods[v]==='done'?'todo':'done';saveCo()}
+else if(a==='sub'){S.sub=v;window.scrollTo(0,0)}
+else if(a==='sback'){S.sub=null}
+else if(a==='book'){var mt=co.meet[+v];mt.st=(mt.st==='Not booked')?'Booked':'Not booked';saveCo()}
+else if(a==='wsub'){var t=$('#wtxt').value.trim();if(!t){$('#werr').textContent='Describe your request first';return}
+co.wish.unshift({t:t,c:$('#wcat').value,p:$('#wpri').value,by:user.name});saveCo();toast('Request submitted. Thank you.')}
+else if(a==='rmmem'){co.members.splice(+v,1);saveCo();toast('Colleague removed')}
+else if(a==='invite'){var n=$('#tn').value.trim(),e=$('#te').value.trim().toLowerCase(),er=$('#terr');
+if(!n||!EMAIL.test(e)){er.textContent='Enter a name and a valid email';return}
+if(co.members.some(function(m){return m.email===e})||users()[e]){er.textContent='This email is already registered';return}
+co.members.push({email:e,name:n,role:'Member',status:'Invited'});saveCo();toast('Colleague added. They can now sign up.')}
+if(!wasO&&onbComplete())toast('Onboarding complete. Training is now unlocked.');
+else if(onbComplete()&&!wasT&&trainComplete())toast('Training complete. Go live is now unlocked.');
+render()});
+root.addEventListener('change',function(ev){var t=ev.target;if(t.dataset.a==='plan'&&user&&user.role==='Admin'){var id=t.dataset.v;
+if(co.plan.indexOf(id)>-1){t.checked=true;return}
+co.req=co.req||[];var idx=-1;co.req.forEach(function(r,j){if(r.id===id)idx=j});
+if(t.checked&&idx<0){co.req.push({id:id,by:user.name,at:new Date().toISOString()});toast('Requested. Your account manager will be in touch.')}
+else if(!t.checked&&idx>-1){co.req.splice(idx,1);toast('Request cancelled')}
+saveCo();render()}});
+root.addEventListener('input',function(ev){var t=ev.target;
+if(t.dataset.notes!==undefined){co.notes[t.dataset.notes]=t.value;saveCo()}
+if(t.id==='su-co'){var ex=!!cos()[ckey(t.value)];$('#su-prod').style.display=ex?'none':'block';$('#su-join').style.display=ex?'block':'none'}});
+root.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.closest('.formp')){var b=ev.target.closest('.box').querySelector('.btn.primary');if(b)b.click()}});
+loadSession();
+render();
+</script>
 </body>
 </html>
